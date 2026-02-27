@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>To-Do</title>
+</head>
+<body>
+    <h1>Мой To-Do</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="Новая задача">
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Список задач</h2>
+
+    <ul>
+        {% for task in tasks %}
+            <li>#{{ task[0] }} - {{ task[1] }} - {{ task[2] }}
+                <form action="/delete/{{task[0]}}" method="post">
+                    <button type="submit">Удалить запись</button>
+                </form>
+                <form action="/update/{{task[0]}}" method="post">
+                    <button type="submit">Сделано</button>
+                </form>
+                <form action="/update2/{{task[0]}}" method="post">
+                    <button type="submit">Не сделано</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <l2>{{ error }}</l2>
+
+</body>
+</html>
